@@ -1,0 +1,49 @@
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model checkpoints / saved models
+*.h5
+*.keras
+*.ckpt
+*.pb
+*.pkl
+checkpoints/
+saved_models/
+
+# Logs / TensorBoard
+logs/
+*.log
+runs/
+
+# Datasets (Keras caches MNIST in ~/.keras, but in case of local copies)
+data/
+datasets/
+*.npz
+
+# Environment / secrets
+.env
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
