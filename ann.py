@@ -116,7 +116,7 @@ print(model.summary())
 history = model.fit(
     X_train, y_train_sub,
     validation_data= (X_test, y_test_sub),
-    epochs = 10,
+    epochs = 50,
     batch_size = 32,
     verbose = 2
 )
@@ -143,3 +143,26 @@ Epoch 9/10
 Epoch 10/10
 313/313 - 0s - 2ms/step - accuracy: 0.9447 - loss: 0.1714 - val_accuracy: 0.8895 - val_loss: 0.4050
 """
+
+# evaluate model performance
+test_loss, test_acc = model.evaluate(X_test, y_test_sub)
+print(f"Test loss: {test_loss:.4f}, Test Accuracy: {test_acc:.4f}")
+
+plt.figure(figsize=(12, 5))
+plt.subplot(1, 2, 1)
+plt.plot(history.history["loss"], label = "Training Loss")
+plt.plot(history.history["val_loss"], label = "Validation Loss")
+plt.title("Loss")
+plt.xlabel("Epochs")
+plt.ylabel("Loss")
+plt.legend()
+
+plt.subplot(1,2,2)
+plt.plot(history.history["accuracy"], label = "Training Accuracy")
+plt.plot(history.history["val_accuracy"], label = "Validation Accuracy")
+plt.title("Accuracy")
+plt.xlabel("Epochs")
+plt.ylabel("Accuracy")
+plt.legend()
+plt.tight_layout()
+plt.show()
