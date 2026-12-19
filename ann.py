@@ -67,3 +67,29 @@ for ax, (title, im) in zip(axes, stages.items()):
 plt.suptitle("MNIST Image Processing Stages")
 plt.tight_layout()
 plt.show()
+
+
+# PREPROCESSING 
+def preprocess_image(img):
+    """
+        - histogram esitleme
+        - gaussian blur
+        - canny ile edge detection (kenar tespiti)
+        - flattering: 28x28 boyutundan 784 boyutuna çevirme
+        - normalizasyon: 0-255 araligini 0-1 e cevirme
+    """
+
+    img_eq = cv2.equalizeHist(img)
+    img_blur = cv2.GaussianBlur(img_eq, (5,5), 0)
+    img_edges = cv2.Canny(img_blur, 50, 150)
+    features = img_edges.flatten()/255.0
+    return features
+
+num_train = 10000
+num_test = 2000
+
+X_train = np.array([preprocess_image(img) for img in x_train[: num_train]])
+y_train_sub = y_train[:num_train]
+
+X_test = np.array([preprocess_image(img) for img in x_test[:num_test]])
+y_test_sub = y_test[:num_test]
